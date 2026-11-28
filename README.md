@@ -43,5 +43,4 @@ dedicated-server initialization without accessory mods passed. Client inventory
 interaction, flight, save migration, rendering and optional integrations still
 need in-game testing.
 
-The mod is designed to be installed on both the client and server because it
-changes the player's inventory menu.
+Required on both client and server.
