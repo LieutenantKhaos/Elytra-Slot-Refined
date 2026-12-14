@@ -10,7 +10,7 @@ A fork of Elytra Slot! that fits a dedicated elytra slot into the survival inven
 
 | Minecraft | Mod version | Loader | Source |
 |---|---|---|---|
-| 26.3 | 1.1.0-beta.1 | Fabric | [minecraft-26.3](https://github.com/LieutenantKhaos/Elytra-Slot-Refined/tree/minecraft-26.3) |
+| 26.4 | 1.2.0-beta.1 | Fabric | [minecraft-26.4](https://github.com/LieutenantKhaos/Elytra-Slot-Refined/tree/minecraft-26.4) |
 | 26.2 | 1.0.0 | Fabric | [main](https://github.com/LieutenantKhaos/Elytra-Slot-Refined/tree/main) |
 
 ## What is refined?
@@ -32,9 +32,9 @@ The upstream Elytra Slot! 3.0.0 architecture is retained, including:
 
 ## Requirements
 
-Minecraft **26.3**, Java **25**, Fabric Loader **0.20.1+**, and Fabric API **0.165.0+26.3**.
+Minecraft **26.4**, Java **25**, Fabric Loader **0.20.1+**, and Fabric API **0.169.4+26.4**.
 
-Trinkets and Mod Menu are optional. Mod Menu provides access to the configuration UI. The 26.3 beta is available for Fabric.
+Trinkets and Mod Menu are optional. Mod Menu provides access to the configuration UI. The 26.4 beta is available for Fabric.
 
 Build: `gradlew.bat :fabric:build` (Java 25).
 

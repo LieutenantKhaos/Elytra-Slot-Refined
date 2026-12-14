@@ -41,3 +41,11 @@ artifacts {
     commonJava(sourceSets.main.java.sourceDirectories.singleFile)
     commonResources(sourceSets.main.resources.sourceDirectories.singleFile)
 }
+
+repositories {
+    maven {
+        url = uri('https://libraries.minecraft.net/')
+        content { includeGroup 'org.lwjgl' }
+        metadataSources { mavenPom(); artifact() }
+    }
+}

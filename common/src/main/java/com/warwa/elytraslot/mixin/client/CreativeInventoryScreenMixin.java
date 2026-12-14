@@ -7,7 +7,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -66,8 +66,7 @@ public abstract class CreativeInventoryScreenMixin
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void elytraslot$drawSlotFrame(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                                          float partialTick, CallbackInfo ci) {
+    private void elytraslot$drawSlotFrame(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (selectedTab == null || selectedTab.getType() != CreativeModeTab.Type.INVENTORY) {
             return;
         }
@@ -79,7 +78,7 @@ public abstract class CreativeInventoryScreenMixin
         if (elytraSlot == null || !elytraSlot.isActive()) {
             return;
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ELYTRASLOT$TAB_INVENTORY_TEXTURE,
+        graphics.blit(GuiPipeline.TEXTURED, ELYTRASLOT$TAB_INVENTORY_TEXTURE,
             this.leftPos + 126, this.topPos + 19, 34.0F, 19.0F, 18, 18, 256, 256);
     }
 }

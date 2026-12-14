@@ -5,6 +5,9 @@ import com.warwa.elytraslot.client.RecipeBookAware;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -27,7 +30,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * the GUI our own panel is drawn on.
  */
 @Mixin(AbstractRecipeBookScreen.class)
-public abstract class RecipeBookScreenMixin implements RecipeBookAware {
+public abstract class RecipeBookScreenMixin<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> implements RecipeBookAware {
+
+    protected RecipeBookScreenMixin(T menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
+    }
 
     @Shadow
     @Final
@@ -40,10 +47,8 @@ public abstract class RecipeBookScreenMixin implements RecipeBookAware {
 
     @Inject(method = "hasClickedOutside", at = @At("HEAD"), cancellable = true)
     private void elytraslot$nearElytraSlotIsInside(double mouseX, double mouseY,
-                                                   int guiLeft, int guiTop,
                                                    CallbackInfoReturnable<Boolean> cir) {
-        AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
-        if (ElytraSlotClickGuard.nearElytraSlot(screen.getMenu(), guiLeft, guiTop, mouseX, mouseY)) {
+        if (ElytraSlotClickGuard.nearElytraSlot(this.getMenu(), this.leftPos, this.topPos, mouseX, mouseY)) {
             cir.setReturnValue(false);
         }
     }
