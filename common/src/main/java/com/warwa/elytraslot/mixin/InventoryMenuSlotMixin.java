@@ -1,5 +1,6 @@
 package com.warwa.elytraslot.mixin;
 
+import com.warwa.elytraslot.client.ElytraPanelLayout;
 import com.warwa.elytraslot.host.ElytraArmorSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +27,6 @@ public abstract class InventoryMenuSlotMixin {
     private void elytraslot$addElytraSlot(Inventory inventory, boolean active, Player player,
                                           CallbackInfo ci) {
         InventoryMenu self = (InventoryMenu) (Object) this;
-        self.addSlot(new ElytraArmorSlot(inventory, player, -25, 8));
+        self.addSlot(new ElytraArmorSlot(inventory, player, ElytraPanelLayout.slotX(), ElytraPanelLayout.slotY()));
     }
 }

@@ -33,16 +33,6 @@ public final class ElytraArmorSlot extends ArmorSlot {
         this.owner = owner;
     }
 
-    /**
-     * Moves the slot with its panel (the recipe book pushes the panel to the other
-     * side of the GUI). Client-side only: slot positions are never networked, and
-     * the server's own menu instance keeps the default position.
-     */
-    public void elytraslot$moveTo(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-
     @Override
     public boolean mayPlace(ItemStack stack) {
         if (!Gliders.isChestGlider(stack)) {

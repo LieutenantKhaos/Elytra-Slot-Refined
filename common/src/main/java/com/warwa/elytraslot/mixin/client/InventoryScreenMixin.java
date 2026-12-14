@@ -45,9 +45,6 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
         int slotX = ElytraPanelLayout.slotX();
         int slotY = ElytraPanelLayout.slotY();
 
-        // Move the actual interactive slot.
-        slot.elytraslot$moveTo(slotX, slotY);
-
         // Draw the same 18x18 recessed background used by vanilla armor slots.
         // Slot coordinates describe the 16x16 item area, so the recess begins
         // one pixel above and to the left.
@@ -63,9 +60,5 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
             256,
             256
         );
-        if (!slot.hasItem()) {
-            graphics.blitSprite(GuiPipeline.TEXTURED, slot.getNoItemIcon(),
-                this.leftPos + slotX, this.topPos + slotY, 16, 16);
-        }
     }
 }

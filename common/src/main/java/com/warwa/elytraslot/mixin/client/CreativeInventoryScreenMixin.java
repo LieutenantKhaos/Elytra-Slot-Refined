@@ -63,6 +63,8 @@ public abstract class CreativeInventoryScreenMixin
         this.menu.slots.removeIf(slot -> slot.getContainerSlot() == elytraSlot.index);
         this.menu.slots.add(new CreativeModeInventoryScreen.SlotWrapper(
             elytraSlot, elytraSlot.index, 127, 20));
+        // Vanilla built the widgets before we replaced the inventory wrapper.
+        this.updateSlotWidgets();
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
@@ -80,9 +82,5 @@ public abstract class CreativeInventoryScreenMixin
         }
         graphics.blit(GuiPipeline.TEXTURED, ELYTRASLOT$TAB_INVENTORY_TEXTURE,
             this.leftPos + 126, this.topPos + 19, 34.0F, 19.0F, 18, 18, 256, 256);
-        if (!elytraSlot.hasItem()) {
-            graphics.blitSprite(GuiPipeline.TEXTURED, elytraSlot.getNoItemIcon(),
-                this.leftPos + 127, this.topPos + 20, 16, 16);
-        }
     }
 }
