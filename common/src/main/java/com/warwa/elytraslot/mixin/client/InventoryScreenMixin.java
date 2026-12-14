@@ -63,5 +63,9 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
             256,
             256
         );
+        if (!slot.hasItem()) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, slot.getNoItemIcon(),
+                this.leftPos + slotX, this.topPos + slotY, 16, 16);
+        }
     }
 }

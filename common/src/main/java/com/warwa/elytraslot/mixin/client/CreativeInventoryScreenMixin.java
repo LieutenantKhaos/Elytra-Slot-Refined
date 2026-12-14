@@ -80,5 +80,9 @@ public abstract class CreativeInventoryScreenMixin
         }
         graphics.blit(GuiPipeline.TEXTURED, ELYTRASLOT$TAB_INVENTORY_TEXTURE,
             this.leftPos + 126, this.topPos + 19, 34.0F, 19.0F, 18, 18, 256, 256);
+        if (!elytraSlot.hasItem()) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, elytraSlot.getNoItemIcon(),
+                this.leftPos + 127, this.topPos + 20, 16, 16);
+        }
     }
 }
