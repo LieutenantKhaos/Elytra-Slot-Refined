@@ -18,16 +18,11 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Creative INVENTORY tab support. Vanilla wraps inventory-menu slots into the
- * tab with SlotWrapper; some mods hard-cap that wrap loop at 46 slots, so any
- * wrapper vanilla may have created for the elytra slot is removed and a fresh
- * one is appended at (127, 20) — mirroring the shield slot on the opposite side
- * of the armor column. The 18x18 shield-style frame is blitted manually because
- * creative slot frames are baked into the tab background texture.
- */
+/** Position the creative elytra widget and draw its recessed frame. */
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeInventoryScreenMixin
     extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> {
@@ -44,27 +39,14 @@ public abstract class CreativeInventoryScreenMixin
         super(menu, inventory, title);
     }
 
-    @Inject(method = "selectTab", at = @At("TAIL"))
-    private void elytraslot$wrapElytraSlot(CreativeModeTab tab, CallbackInfo ci) {
-        if (tab.getType() != CreativeModeTab.Type.INVENTORY) {
-            return;
+    // showTab also runs when the inventory is reopened or refreshed.
+    @ModifyArgs(method = "showTab", at = @At(value = "INVOKE",
+        target = "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper;<init>(Lnet/minecraft/world/inventory/Slot;III)V"))
+    private void elytraslot$positionWrapper(Args args) {
+        if (args.get(0) instanceof ElytraArmorSlot) {
+            args.set(2, 127);
+            args.set(3, 20);
         }
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) {
-            return;
-        }
-        ElytraArmorSlot elytraSlot = PanelSlots.find(player.inventoryMenu);
-        if (elytraSlot == null || !elytraSlot.isActive()) {
-            return;
-        }
-        // Drop the wrapper vanilla's loop added for the elytra slot, then add ours.
-        // SlotWrapper passes the wrapped slot's MENU index as its container slot, so
-        // that — not the BODY container index — is what identifies it here.
-        this.menu.slots.removeIf(slot -> slot.getContainerSlot() == elytraSlot.index);
-        this.menu.slots.add(new CreativeModeInventoryScreen.SlotWrapper(
-            elytraSlot, elytraSlot.index, 127, 20));
-        // Vanilla built the widgets before we replaced the inventory wrapper.
-        this.updateSlotWidgets();
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
